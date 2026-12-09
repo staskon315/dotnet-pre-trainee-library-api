@@ -4,7 +4,7 @@ class Book
     public string? Title {get ; private set;}
     public int PublishedYear {get ; private set;}
     public int AuthorId {get ; private set;}
-    Book(int id,string title,int publishedYear, int authorId )
+    public Book(int id,string title,int publishedYear, int authorId )
     {
         Id=id;
         Title=title;
