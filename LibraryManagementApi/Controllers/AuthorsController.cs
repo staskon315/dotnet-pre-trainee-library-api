@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
-public class HealthController : ControllerBase
+public class AuthorsController : ControllerBase
 {
     [HttpGet]
     public IActionResult Get()
