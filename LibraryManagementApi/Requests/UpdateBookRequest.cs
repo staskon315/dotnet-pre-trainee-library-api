@@ -9,11 +9,5 @@ public class UpdateBookRequest
     public int PublishedYear { get; set; }
     [Range(1, int.MaxValue)]
     public int AuthorId { get; set; }
-    public UpdateBookRequest(string title, int publishedYear, int authorId)
-    {
-        Title = title;
-        PublishedYear = publishedYear;
-        AuthorId = authorId;
-    }
 
 }

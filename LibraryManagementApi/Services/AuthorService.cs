@@ -17,18 +17,21 @@ public class AuthorService : IAuthorService
         return null;
     }
 
-    public Author CreateAuthor(CreateAuthorRequest authorRequest)
+
+    public Author? CreateAuthor(CreateAuthorRequest authorRequest)
     {
         string? name = authorRequest.Name;
+        if (string.IsNullOrWhiteSpace(name)) return null;
         var date = authorRequest.DateOfBirth;
         int id = Store.NextAuthorId();
-        var author = new Author(id, name, date);
+        var author = new Author(id, name!, date);
         Store.Authors.Add(author);
         return author;
     }
     public bool UpdateAuthor(UpdateAuthorRequest updateAuthor, int id)
     {
         var newName = updateAuthor.Name;
+        if (string.IsNullOrWhiteSpace(newName)) return false;
         var newDate = updateAuthor.DateOfBirth;
         foreach (Author author in Store.Authors)
         {
@@ -52,5 +55,5 @@ public class AuthorService : IAuthorService
     }
 
 
-    public bool IsExist(int id) =>Store.Authors.Any(a=>a.Id==id);
+    public bool IsExist(int id) => Store.Authors.Any(a => a.Id == id);
 }
